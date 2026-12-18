@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMART VILLAGE | Sistem Pelayanan Publik Desa Plawangan</title>
+<meta name="description" content="SMART VILLAGE adalah platform pelayanan digital Pemerintah Desa Plawangan untuk mengakses layanan administrasi, informasi, dan pembangunan desa.">
+<meta name="author" content="Pemerintah Desa Plawangan">
+<meta name="theme-color" content="#0F172A">
+<meta property="og:title" content="SMART VILLAGE | Sistem Pelayanan Publik Desa Plawangan">
+<meta property="og:description" content="Melayani Lebih Mudah, Cepat, dan Transparan.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23059669'/%3E%3Cpath d='M16 6 6 15h3v10h14V15h3z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--em:#059669;--em-d:#047857;--navy:#0F172A;--navy-2:#1E293B;--white:#FFFFFF;--gray:#F8FAFC;--line:#E2E8F0;--muted:#475569}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:Figtree,system-ui,sans-serif;color:var(--navy);background:var(--white);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:'Bricolage Grotesque',Figtree,system-ui,sans-serif;line-height:1.1;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--em);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:var(--white);border-bottom:1px solid var(--navy-2)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:40px;height:40px;border-radius:10px;background:var(--em);display:grid;place-items:center;flex:none}
+.brand b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:19px;letter-spacing:.01em;line-height:1.1}
+.brand small{display:block;font-size:12.5px;color:#CBD5E1;line-height:1.2}
+nav{display:flex;gap:26px;font-size:15px;font-weight:500}
+nav a{text-decoration:none;color:#E2E8F0}
+nav a:hover{color:#6EE7B7}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:10px;border:2px solid transparent;font:600 16px Figtree,sans-serif;cursor:pointer;text-decoration:none;transition:background .15s,border-color .15s}
+.btn.pri{background:var(--em);color:var(--white)}
+.btn.pri:hover{background:var(--em-d)}
+.btn.sec{background:transparent;color:var(--white);border-color:#475569}
+.btn.sec:hover{border-color:#6EE7B7}
+.btn.sm{padding:9px 16px;font-size:15px}
+/* hero */
+.hero{background:var(--navy);color:var(--white);padding:72px 0 88px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero p.kicker{color:#6EE7B7;font-weight:600;margin-bottom:14px}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:800}
+.hero h1 span{display:block;font-size:.4em;font-weight:600;color:#CBD5E1;letter-spacing:-.01em;margin-top:14px}
+.hero .lead{margin:22px 0 10px;max-width:52ch;color:#CBD5E1;font-size:18px}
+.hero .tag{font-style:italic;color:#6EE7B7;margin-bottom:30px}
+.ctas{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px}
+.flow{background:var(--navy-2);border:1px solid #334155;border-radius:16px;padding:28px}
+.flow h2{font-size:22px;margin-bottom:20px}
+.flow ol{list-style:none;padding:0;position:relative}
+.flow li{display:grid;grid-template-columns:36px 1fr;gap:14px;padding-bottom:22px;position:relative}
+.flow li:last-child{padding-bottom:0}
+.flow li:not(:last-child)::before{content:"";position:absolute;left:17px;top:36px;bottom:2px;width:2px;background:#334155}
+.flow .n{width:36px;height:36px;border-radius:50%;background:var(--em);display:grid;place-items:center;font-weight:600}
+.flow strong{display:block}
+.flow span{color:#CBD5E1;font-size:15px}
+/* sections */
+section.s{padding:80px 0}
+section.alt{background:var(--gray)}
+.s h2.t{font-size:clamp(30px,4vw,42px);font-weight:800;max-width:20ch}
+.s .sub{color:var(--muted);margin:14px 0 40px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:26px}
+.card h3{font-size:20px;margin:14px 0 8px}
+.card p{color:var(--muted);font-size:16px}
+.ico{width:44px;height:44px;border-radius:10px;background:#D1FAE5;display:grid;place-items:center}
+.ico svg{width:24px;height:24px;stroke:var(--em-d);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.list{list-style:none;padding:0;border-top:1px solid var(--line)}
+.list li{padding:18px 0;border-bottom:1px solid var(--line)}
+.list b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:19px}
+.list span{color:var(--muted);font-size:16px}
+/* footer */
+footer{background:var(--navy);color:#CBD5E1;padding:44px 0;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer b{color:var(--white);font-family:'Bricolage Grotesque',sans-serif;font-size:18px}
+/* dialogs */
+dialog{border:0;border-radius:16px;padding:0;width:min(520px,92vw);color:var(--navy);box-shadow:0 20px 60px rgba(15,23,42,.35)}
+dialog::backdrop{background:rgba(15,23,42,.6)}
+dialog form{padding:28px}
+dialog h2{font-size:26px;margin-bottom:6px}
+dialog .d{color:var(--muted);font-size:15px;margin-bottom:20px}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid #CBD5E1;border-radius:10px;font:inherit;background:var(--white);color:var(--navy)}
+textarea{min-height:100px;resize:vertical}
+.row{display:flex;gap:10px;margin-top:22px;justify-content:flex-end}
+.row .btn.sec{color:var(--navy);border-color:#CBD5E1}
+.msg{margin-top:16px;padding:12px 14px;border-radius:10px;background:#D1FAE5;color:#065F46;font-size:15px}
+.msg[hidden]{display:none}
+@media(max-width:860px){
+ nav{display:none}
+ .hero .wrap,.split{grid-template-columns:1fr}
+ .grid{grid-template-columns:1fr}
+ .hero{padding:48px 0 56px}
+}
+@media(max-width:480px){.ctas{grid-template-columns:1fr}.brand small{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="#beranda" aria-label="SMART VILLAGE, Sistem Pelayanan Publik Desa Plawangan">
+   <span class="mark"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5 5 15h3.5v11h15V15H27z" fill="#fff"/><rect x="13" y="18" width="6" height="8" fill="#059669"/></svg></span>
+   <span><b>SMART VILLAGE</b><small>Sistem Pelayanan Publik Desa Plawangan</small></span>
+  </a>
+  <nav aria-label="Navigasi utama">
+   <a href="#layanan">Layanan</a>
+   <a href="#alur">Alur</a>
+   <a href="#informasi">Informasi Desa</a>
+  </nav>
+  <button class="btn pri sm" data-open="dlgLogin">Masuk ke Akun</button>
+ </div>
+</header>
+
+<main id="beranda">
+ <section class="hero">
+  <div class="wrap">
+   <div>
+    <p class="kicker">Pemerintah Desa Plawangan</p>
+    <h1>Selamat Datang di SMART VILLAGE<span>Sistem Pelayanan Publik Desa Plawangan</span></h1>
+    <p class="lead">Platform pelayanan digital untuk mempermudah masyarakat dalam mengakses layanan administrasi, informasi, dan pembangunan desa.</p>
+    <p class="tag">“Melayani Lebih Mudah, Cepat, dan Transparan”</p>
+    <div class="ctas">
+     <button class="btn pri" data-open="dlgLayanan">Ajukan Layanan</button>
+     <button class="btn pri" data-open="dlgAduan">Laporkan Pengaduan</button>
+     <a class="btn sec" href="#informasi">Informasi Desa</a>
+     <button class="btn sec" data-open="dlgLogin">Masuk ke Akun</button>
+    </div>
+   </div>
+   <aside class="flow" id="alur" aria-label="Alur pelayanan">
+    <h2>Alur pelayanan</h2>
+    <ol>
+     <li><span class="n">1</span><div><strong>Ajukan</strong><span>Pilih jenis layanan dan isi data singkat.</span></div></li>
+     <li><span class="n">2</span><div><strong>Diperiksa perangkat desa</strong><span>Berkas Anda dicek dan diproses oleh petugas.</span></div></li>
+     <li><span class="n">3</span><div><strong>Selesai</strong><span>Anda diberi kabar dan dapat mengambil dokumen.</span></div></li>
+    </ol>
+   </aside>
+  </div>
+ </section>
+
+ <section class="s" id="layanan">
+  <div class="wrap">
+   <h2 class="t">Layanan untuk warga Desa Plawangan</h2>
+   <p class="sub">Pilih layanan yang Anda butuhkan. Persyaratan akan dikonfirmasi oleh petugas desa saat pengajuan diproses.</p>
+   <div class="grid">
+    <article class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></div><h3>Surat Keterangan</h3><p>Domisili, usaha, tidak mampu, dan keterangan lain yang diterbitkan desa.</p></article>
+    <article class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M14 10h4M14 14h4M6 16c.6-1.5 5.4-1.5 6 0"/></svg></div><h3>Pengantar Kependudukan</h3><p>Pengantar untuk KTP, Kartu Keluarga, akta, dan perubahan data penduduk.</p></article>
+    <article class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10l8-6 8 6v10z"/><path d="M9 20v-6h6v6"/></svg></div><h3>Pengantar Perizinan</h3><p>Pengantar untuk izin usaha, acara, dan keperluan ke kecamatan atau instansi lain.</p></article>
+    <article class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div><h3>Pengaduan Warga</h3><p>Sampaikan keluhan tentang pelayanan, fasilitas umum, atau lingkungan.</p></article>
+    <article class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M10 21v-5h4v5"/></svg></div><h3>Informasi Pembangunan</h3><p>Pantau program dan kegiatan pembangunan di desa.</p></article>
+    <article class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Cek Status Pengajuan</h3><p>Lihat sampai mana permohonan Anda diproses setelah akun aktif.</p></article>
+   </div>
+  </div>
+ </section>
+
+ <section class="s alt" id="informasi">
+  <div class="wrap split">
+   <div>
+    <h2 class="t">Informasi Desa Plawangan</h2>
+    <p class="sub">Pemerintah Desa Plawangan menyediakan informasi publik agar warga dapat mengikuti kegiatan dan layanan desa dengan terbuka.</p>
+   </div>
+   <ul class="list">
+    <li><b>Profil dan pemerintahan desa</b><span>Struktur perangkat desa dan wilayah pelayanan.</span></li>
+    <li><b>Pengumuman dan kegiatan</b><span>Kabar terbaru dari Pemerintah Desa Plawangan.</span></li>
+    <li><b>Pembangunan dan anggaran</b><span>Program desa yang dijalankan dan penggunaannya.</span></li>
+    <li><b>Kontak kantor desa</b><span>Hubungi petugas untuk bertanya langsung.</span></li>
+   </ul>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div><b>SMART VILLAGE</b><br>Sistem Pelayanan Publik Desa Plawangan<br>Melayani Lebih Mudah, Cepat, dan Transparan</div>
+  <div>Pemerintah Desa Plawangan<br>&copy; 2026 SMART VILLAGE. Hak cipta dilindungi.</div>
+ </div>
+</footer>
+
+<dialog id="dlgLayanan">
+ <form data-kind="Pengajuan Layanan" method="dialog">
+  <h2>Ajukan Layanan</h2>
+  <p class="d">SMART VILLAGE, Pemerintah Desa Plawangan</p>
+  <label for="l1">Nama lengkap</label><input id="l1" name="Nama" required autocomplete="name">
+  <label for="l2">NIK</label><input id="l2" name="NIK" required inputmode="numeric" pattern="[0-9]{16}" maxlength="16" title="NIK terdiri dari 16 angka">
+  <label for="l3">Jenis layanan</label>
+  <select id="l3" name="Layanan" required><option value="">Pilih layanan</option><option>Surat Keterangan</option><option>Pengantar Kependudukan</option><option>Pengantar Perizinan</option><option>Lainnya</option></select>
+  <label for="l4">Keperluan</label><textarea id="l4" name="Keperluan" required></textarea>
+  <div class="msg" hidden role="status"></div>
+  <div class="row"><button class="btn sec sm" type="button" data-close>Tutup</button><button class="btn pri sm" type="submit">Kirim pengajuan</button></div>
+ </form>
+</dialog>
+
+<dialog id="dlgAduan">
+ <form data-kind="Pengaduan Warga" method="dialog">
+  <h2>Laporkan Pengaduan</h2>
+  <p class="d">SMART VILLAGE, Pemerintah Desa Plawangan</p>
+  <label for="a1">Nama (boleh dikosongkan)</label><input id="a1" name="Nama" autocomplete="name">
+  <label for="a2">Kategori</label>
+  <select id="a2" name="Kategori" required><option value="">Pilih kategori</option><option>Pelayanan desa</option><option>Fasilitas umum</option><option>Lingkungan</option><option>Lainnya</option></select>
+  <label for="a3">Isi pengaduan</label><textarea id="a3" name="Pengaduan" required></textarea>
+  <div class="msg" hidden role="status"></div>
+  <div class="row"><button class="btn sec sm" type="button" data-close>Tutup</button><button class="btn pri sm" type="submit">Kirim pengaduan</button></div>
+ </form>
+</dialog>
+
+<dialog id="dlgLogin">
+ <form data-kind="login" method="dialog">
+  <h2>Masuk ke Akun</h2>
+  <p class="d">SMART VILLAGE, Sistem Pelayanan Publik Desa Plawangan</p>
+  <label for="u1">Email atau NIK</label><input id="u1" name="user" required autocomplete="username">
+  <label for="u2">Kata sandi</label><input id="u2" name="pass" type="password" required autocomplete="current-password">
+  <div class="msg" hidden role="status"></div>
+  <div class="row"><button class="btn sec sm" type="button" data-close>Tutup</button><button class="btn pri sm" type="submit">Masuk</button></div>
+ </form>
+</dialog>
+
+<script>
+/* PENGATURAN: isi nomor WhatsApp kantor desa dengan format 62812xxxxxxx.
+   Jika kosong, ringkasan pengajuan disalin ke papan klip warga. */
+var WA_NUMBER = "";
+
+document.querySelectorAll("[data-open]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var d=document.getElementById(b.dataset.open);
+    d.querySelector(".msg").hidden=true;
+    d.showModal();
+  });
+});
+document.querySelectorAll("[data-close]").forEach(function(b){
+  b.addEventListener("click",function(){b.closest("dialog").close();});
+});
+document.querySelectorAll("dialog").forEach(function(d){
+  d.addEventListener("click",function(e){if(e.target===d)d.close();});
+});
+document.querySelectorAll("dialog form").forEach(function(f){
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    var m=f.querySelector(".msg"); m.hidden=false;
+    if(f.dataset.kind==="login"){
+      m.style.background="#FEF3C7"; m.style.color="#92400E";
+      m.textContent="Fitur akun belum aktif. Untuk saat ini, gunakan Ajukan Layanan atau Laporkan Pengaduan.";
+      return;
+    }
+    var t="SMART VILLAGE - Pemerintah Desa Plawangan\n"+f.dataset.kind+"\n";
+    new FormData(f).forEach(function(v,k){if(v)t+=k+": "+v+"\n";});
+    if(WA_NUMBER){
+      window.open("https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(t),"_blank","noopener");
+      m.textContent="Pesan siap dikirim lewat WhatsApp ke kantor Desa Plawangan.";
+    }else if(navigator.clipboard){
+      navigator.clipboard.writeText(t).then(function(){m.textContent="Ringkasan disalin. Kirimkan ke petugas Desa Plawangan.";},function(){m.textContent="Data tercatat. Silakan datang ke kantor Desa Plawangan.";});
+    }else{m.textContent="Data tercatat. Silakan datang ke kantor Desa Plawangan.";}
+    f.reset();
+  });
+});
+</script>
+</body>
+</html>
