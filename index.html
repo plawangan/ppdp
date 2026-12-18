@@ -104,7 +104,17 @@ dialog form{padding:28px}
 dialog h2{font-size:26px;margin-bottom:4px}
 .row{display:flex;gap:10px;margin-top:22px;justify-content:flex-end}
 .row .btn.sec{color:var(--navy);border-color:#CBD5E1}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.alur{background:var(--navy);color:var(--white);padding:68px 0}
+.alur h2{font-size:clamp(28px,3.6vw,38px);font-weight:800;margin-bottom:8px}
+.alur .sub{color:#CBD5E1;margin:0 0 36px}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:14px;padding-top:22px;border-top:2px solid #334155}
+.steps .n{width:44px;height:44px;border-radius:50%;background:var(--em);display:grid;place-items:center;font-weight:600}
+.steps strong{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:21px}
+.steps span.d{color:#CBD5E1;font-size:16px}
 @media(max-width:900px){
+ .g3,.steps{grid-template-columns:1fr}
  nav{display:none}
  .hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:48px;padding-bottom:48px}
  .info{grid-template-columns:1fr 1fr}
@@ -123,6 +133,7 @@ dialog h2{font-size:26px;margin-bottom:4px}
   </a>
   <nav aria-label="Navigasi utama">
    <a href="#informasi">Informasi Desa</a>
+   <a href="#layanan">Layanan</a>
    <a href="#program">Program Tahunan</a>
    <a href="#bantuan">Penerima Bantuan</a>
   </nav>
@@ -186,7 +197,38 @@ dialog h2{font-size:26px;margin-bottom:4px}
   </div>
  </section>
 
- <section class="s alt" id="program">
+ <section class="s alt" id="layanan">
+  <div class="wrap">
+   <h2 class="t">Layanan untuk warga Desa Plawangan</h2>
+   <p class="sub">Pilih layanan yang Anda butuhkan. Persyaratan dikonfirmasi oleh petugas desa saat pengajuan diproses.</p>
+   <div class="g3">
+    <article class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></div><h3>Surat Keterangan</h3><p>Domisili, usaha, tidak mampu, dan keterangan lain yang diterbitkan desa.</p></article>
+    <article class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M14 10h4M14 14h4M6 16c.6-1.5 5.4-1.5 6 0"/></svg></div><h3>Pengantar Kependudukan</h3><p>Pengantar untuk KTP, Kartu Keluarga, akta, dan perubahan data penduduk.</p></article>
+    <article class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M10 21v-5h4v5"/></svg></div><h3>Pengantar Perizinan</h3><p>Pengantar untuk izin usaha, acara, dan keperluan ke kecamatan atau instansi lain.</p></article>
+    <article class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div><h3>Pengaduan Warga</h3><p>Sampaikan keluhan tentang pelayanan, fasilitas umum, atau lingkungan.</p></article>
+    <article class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V10M12 20V4M18 20v-7"/></svg></div><h3>Informasi Pembangunan</h3><p>Pantau program dan kegiatan pembangunan di desa, langsung di halaman ini.</p></article>
+    <article class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Cek Status Pengajuan</h3><p>Lihat sampai mana permohonan Anda diproses setelah akun aktif.</p></article>
+   </div>
+   <div class="ctas" style="margin-top:32px">
+    <button class="btn pri" data-open="dlgForm" data-jenis="Ajukan Layanan">Ajukan Layanan</button>
+    <button class="btn pri" data-open="dlgForm" data-jenis="Laporkan Pengaduan">Laporkan Pengaduan</button>
+   </div>
+  </div>
+ </section>
+
+ <section class="alur" aria-label="Alur pelayanan">
+  <div class="wrap">
+   <h2>Alur pelayanan</h2>
+   <p class="sub">Tiga langkah dari pengajuan sampai dokumen selesai.</p>
+   <ol class="steps">
+    <li><span class="n">1</span><div><strong>Ajukan</strong><span class="d">Pilih jenis layanan dan isi data singkat.</span></div></li>
+    <li><span class="n">2</span><div><strong>Diperiksa perangkat desa</strong><span class="d">Berkas Anda dicek dan diproses oleh petugas.</span></div></li>
+    <li><span class="n">3</span><div><strong>Selesai</strong><span class="d">Anda diberi kabar dan dapat mengambil dokumen.</span></div></li>
+   </ol>
+  </div>
+ </section>
+
+ <section class="s" id="program">
   <div class="wrap">
    <h2 class="t">Rencana program tahunan</h2>
    <p class="sub">Daftar program desa tahun ini beserta persentase yang sudah terlaksana.</p>
@@ -196,7 +238,7 @@ dialog h2{font-size:26px;margin-bottom:4px}
   </div>
  </section>
 
- <section class="s" id="bantuan">
+ <section class="s alt" id="bantuan">
   <div class="wrap">
    <div class="ctl">
     <div>
