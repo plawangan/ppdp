@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal | SMART VILLAGE Desa Plawangan</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#059669">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23059669'/%3E%3Cpath d='M16 6 6 15h3v10h14V15h3z' fill='%23fff'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--em:#059669;--green:#065F46;--navy:#0F172A;--gray:#F8FAFC;--line:#E2E8F0;--muted:#475569}
+*{box-sizing:border-box;margin:0}
+body{font-family:Figtree,system-ui,sans-serif;background:var(--gray);color:var(--navy);line-height:1.5}
+h1,h2,h3{font-family:'Bricolage Grotesque',Figtree,sans-serif;letter-spacing:-.02em;line-height:1.15}
+:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+.auth{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(160deg,#ECFDF5,#F8FAFC)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;width:min(440px,100%);box-shadow:0 14px 40px rgba(15,23,42,.12)}
+.card h1{font-size:28px;color:var(--green)}
+.back{display:inline-block;margin-bottom:14px;color:var(--green);font-weight:600;font-size:15px}
+.tabs{display:flex;gap:8px;margin:18px 0 4px}
+.tabs button{flex:1;padding:10px;border-radius:10px;border:1.5px solid #CBD5E1;background:#fff;font:600 15px Figtree,sans-serif;cursor:pointer}
+.tabs button.on{background:var(--green);border-color:var(--green);color:#fff}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:11px 13px;border:1.5px solid #CBD5E1;border-radius:10px;font:inherit;background:#fff;color:var(--navy)}
+input[type=checkbox]{width:20px;height:20px}
+textarea{min-height:100px;resize:vertical}
+.b{padding:8px 14px;border-radius:8px;border:1.5px solid var(--green);background:#fff;color:var(--green);font:600 14px Figtree,sans-serif;cursor:pointer}
+.b:hover{background:#ECFDF5}
+.b.pri{background:var(--green);color:#fff;padding:12px 20px;font-size:16px;margin-top:18px}
+.b.pri:hover{background:var(--navy)}
+.b.dng{border-color:#B91C1C;color:#B91C1C}
+.b:disabled{opacity:.5}
+.hint{font-size:14px;color:var(--muted);margin-top:8px}
+.msg{margin-top:14px;padding:11px 13px;border-radius:10px;font-size:15px;background:#FEF3C7;color:#92400E}
+.msg.ok{background:#D1FAE5;color:#065F46}
+.msg[hidden]{display:none}
+.shell{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+.side{background:var(--navy);color:#fff;padding:20px 14px;display:flex;flex-direction:column;gap:6px}
+.side .lg{padding:0 8px 18px;font:800 20px 'Bricolage Grotesque',sans-serif}
+.side .lg small{display:block;font:400 13px Figtree,sans-serif;color:#CBD5E1}
+.side button,.side a{display:block;text-align:left;padding:11px 14px;border-radius:10px;border:0;background:none;color:#E2E8F0;font:500 15.5px Figtree,sans-serif;cursor:pointer;text-decoration:none}
+.side button.on{background:var(--em);color:#fff;font-weight:600}
+.side button:hover:not(.on),.side a:hover{background:#1E293B}
+.side .sp{flex:1}
+main{padding:24px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.top h1{font-size:30px}
+.who{font-size:15px;color:var(--muted);display:flex;gap:12px;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:18px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;font-weight:600;font-size:15px}
+.stat b{display:block;font:800 38px 'Bricolage Grotesque',sans-serif;color:var(--green);line-height:1.1}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:18px}
+.panel h3{font-size:20px;margin-bottom:12px}
+.panel form{max-width:560px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;background:#EEF2F6;padding:10px 12px;font-weight:600;white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+td input,td select{min-width:120px;padding:8px 10px}
+td input[type=number]{min-width:80px}
+.sb{padding:4px 12px;border-radius:8px;font-size:14px;font-weight:600;white-space:nowrap}
+.sb.baru{background:#DBEAFE;color:#1E40AF}.sb.diproses{background:#FEF3C7;color:#92400E}.sb.selesai{background:#D1FAE5;color:#065F46}.sb.ditolak{background:#FEE2E2;color:#991B1B}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:10px;z-index:50;font-size:15px}
+#toast.err{background:#B91C1C}
+#toast[hidden]{display:none}
+@media(max-width:820px){.shell{grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto;align-items:center}.side .lg,.side .sp{display:none}.side button,.side a{white-space:nowrap}main{padding:16px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" role="status" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+var C=window.SV_CONFIG||{},$=function(s){return document.querySelector(s)},app=$("#app");
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+if(!C.url||!C.key||!window.supabase){
+  app.innerHTML='<div class="auth"><div class="card"><h1>SMART VILLAGE</h1><p class="msg">Portal belum disambungkan ke database. Isi <b>url</b> dan <b>key</b> di file config.js (lihat langkah di panduan), lalu muat ulang halaman ini.</p></div></div>';
+  throw new Error("config kosong");
+}
+var db=supabase.createClient(C.url,C.key),me=null,view="";
+var ST={baru:"Baru",diproses:"Diproses",selesai:"Selesai",ditolak:"Ditolak"};
+var JENIS=["Surat Keterangan Domisili","Surat Keterangan Usaha","Surat Keterangan Tidak Mampu","Surat Pengantar SKCK","Pengantar Kependudukan","Pengantar Perizinan","Lainnya"];
+var KAT=["Pelayanan desa","Fasilitas umum","Lingkungan","Lainnya"];
+var MENU={
+ warga:[["beranda","Beranda"],["ajukan","Ajukan Layanan"],["adu","Pengaduan"],["riwayat","Riwayat"]],
+ petugas:[["dasbor","Dasbor"],["pengajuan","Pengajuan"],["pengaduan","Pengaduan"],["bantuan","Bantuan"]],
+ admin:[["dasbor","Dasbor"],["pengajuan","Pengajuan"],["pengaduan","Pengaduan"],["bantuan","Bantuan"],["program","Program"],["pengumuman","Pengumuman"],["pengguna","Pengguna"]]
+};
+var ROLE={warga:"Warga",petugas:"Petugas",admin:"Administrator"};
+function d(x){return new Date(x).toLocaleDateString("id-ID")}
+function badge(s){return '<span class="sb '+s+'">'+(ST[s]||s)+'</span>'}
+function opts(o,v){return Object.keys(o).map(function(k){return '<option value="'+k+'"'+(k==v?" selected":"")+'>'+o[k]+'</option>'}).join("")}
+function lst(a,v){return a.map(function(x){return '<option'+(x==v?" selected":"")+'>'+x+'</option>'}).join("")}
+function stat(l,n){return '<div class="stat">'+l+'<b>'+n+'</b></div>'}
+function tbl(h,r){return '<div class="tw"><table><thead><tr>'+h.map(function(x){return '<th>'+x+'</th>'}).join("")+'</tr></thead><tbody>'+(r.join("")||'<tr><td colspan="'+h.length+'">Belum ada data.</td></tr>')+'</tbody></table></div>'}
+function toast(t,err){var e=$("#toast");e.textContent=t;e.className=err?"err":"";e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){e.hidden=true},3500)}
+async function q(p){var r=await p;if(r.error){toast(r.error.message,1);return []}return r.data||[]}
+function toEmail(v){return /^\d{16}$/.test(v)?v+"@nik.plawangan.id":v}
+
+/* ---------- masuk dan daftar ---------- */
+function authScreen(note,tab){
+  tab=tab||(location.hash=="#daftar"?"daftar":"masuk");
+  var reg=tab=="daftar";
+  app.innerHTML='<div class="auth"><div class="card"><a class="back" href="index.html">Kembali ke portal publik</a><h1>SMART VILLAGE</h1><p class="hint">Sistem Pelayanan Publik Desa Plawangan</p>'+
+  '<div class="tabs"><button type="button" data-t="masuk" class="'+(reg?"":"on")+'">Masuk</button><button type="button" data-t="daftar" class="'+(reg?"on":"")+'">Daftar</button></div>'+
+  '<form id="af">'+(reg?'<label for="n">Nama lengkap</label><input id="n" name="nama" required autocomplete="name">':'')+
+  '<label for="i">NIK atau email</label><input id="i" name="id" required autocomplete="username" inputmode="email">'+
+  '<label for="p">Kata sandi</label><input id="p" name="pass" type="password" required minlength="8" autocomplete="'+(reg?"new":"current")+'-password">'+
+  '<button class="b pri" style="width:100%" type="submit">'+(reg?"Daftar sebagai warga":"Masuk")+'</button></form>'+
+  (reg?'<p class="hint">Pendaftaran ini untuk warga. Akun petugas dan administrator ditetapkan oleh administrator desa.</p>':'')+
+  '<div class="msg" id="am" role="status"'+(note?"":" hidden")+'>'+esc(note||"")+'</div></div></div>';
+  document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){authScreen("",b.dataset.t)}});
+  function msg(t,ok){var m=$("#am");m.hidden=false;m.className="msg"+(ok?" ok":"");m.textContent=t}
+  $("#af").onsubmit=async function(e){
+    e.preventDefault();
+    var v=Object.fromEntries(new FormData(e.target)),id=v.id.trim(),nik=/^\d{16}$/.test(id);
+    if(!nik&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(id))return msg("Isi 16 angka NIK atau alamat email yang valid.");
+    var btn=e.target.querySelector("button");btn.disabled=true;
+    if(!reg){
+      var r=await db.auth.signInWithPassword({email:toEmail(id),password:v.pass});
+      btn.disabled=false;
+      if(r.error)return msg("NIK, email, atau kata sandi salah.");
+      return boot();
+    }
+    var s=await db.auth.signUp({email:toEmail(id),password:v.pass,options:{data:{nama:v.nama.trim(),nik:nik?id:""}}});
+    btn.disabled=false;
+    if(s.error)return msg(/database error/i.test(s.error.message)?"NIK ini sudah terdaftar.":s.error.message);
+    if(!s.data.session)return msg("Pendaftaran berhasil. Cek email untuk konfirmasi, lalu masuk.",1);
+    boot();
+  };
+}
+
+async function boot(){
+  var s=await db.auth.getSession();
+  if(!s.data.session)return authScreen();
+  var r=await db.from("profiles").select("*").eq("id",s.data.session.user.id).single();
+  if(r.error||!r.data){await db.auth.signOut();return authScreen("Profil akun tidak ditemukan. Hubungi administrator desa.")}
+  if(!r.data.aktif){await db.auth.signOut();return authScreen("Akun dinonaktifkan. Hubungi administrator desa.")}
+  me=r.data;shell();
+  var h=location.hash.slice(1),first=MENU[me.role][0][0];
+  go(me.role=="warga"&&(h=="ajukan"||h=="adu")?h:first);
+}
+
+/* ---------- kerangka portal ---------- */
+function shell(){
+  app.innerHTML='<div class="shell"><aside class="side"><div class="lg">SMART VILLAGE<small>Desa Plawangan</small></div>'+
+  MENU[me.role].map(function(m){return '<button type="button" data-go="'+m[0]+'">'+m[1]+'</button>'}).join("")+
+  '<span class="sp"></span><a href="index.html">Portal publik</a></aside><main><div class="top"><h1 id="ttl"></h1><div class="who"><span>'+esc(me.nama||"Pengguna")+' ('+ROLE[me.role]+')</span><button class="b" id="out" type="button">Keluar</button></div></div><div id="main"></div></main></div>';
+  document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){go(b.dataset.go)}});
+  $("#out").onclick=async function(){await db.auth.signOut();me=null;authScreen()};
+  var m=$("#main");
+  m.onclick=async function(e){var b=e.target.closest("[data-act]");if(!b)return;b.disabled=true;await A[b.dataset.act](b.closest("tr"));b.disabled=false};
+  m.onsubmit=async function(e){var f=e.target.closest("form[data-form]");if(!f)return;e.preventDefault();await F[f.dataset.form](Object.fromEntries(new FormData(f)),f)};
+}
+async function go(v){
+  view=v;
+  document.querySelectorAll("[data-go]").forEach(function(b){var on=b.dataset.go==v;b.classList.toggle("on",on);if(on)$("#ttl").textContent=b.textContent});
+  var m=$("#main");m.innerHTML='<p class="hint">Memuat...</p>';
+  m.innerHTML=await V[v]();
+}
+
+/* ---------- tampilan ---------- */
+var V={};
+V.beranda=async function(){
+  var p=await q(db.from("pengajuan").select("status").eq("user_id",me.id));
+  var n=await q(db.from("pengumuman").select("*").order("created_at",{ascending:false}).limit(5));
+  var c=function(s){return p.filter(function(x){return x.status==s}).length};
+  return '<div class="stats">'+stat("Pengajuan baru",c("baru"))+stat("Sedang diproses",c("diproses"))+stat("Selesai",c("selesai"))+'</div><div class="panel"><h3>Pengumuman desa</h3>'+
+  (n.map(function(x){return '<p style="margin-bottom:12px"><b>'+esc(x.judul)+'</b><br>'+esc(x.isi)+'</p>'}).join("")||'<p class="hint">Belum ada pengumuman.</p>')+'</div>';
+};
+V.ajukan=async function(){
+  return '<div class="panel"><h3>Ajukan layanan</h3><form data-form="ajukan"><label>Jenis layanan</label><select name="jenis" required>'+lst(JENIS)+'</select><label>Keperluan</label><textarea name="keperluan" required></textarea><button class="b pri" type="submit">Kirim pengajuan</button></form></div>';
+};
+V.adu=async function(){
+  return '<div class="panel"><h3>Laporkan pengaduan</h3><form data-form="adu"><label>Kategori</label><select name="kategori" required>'+lst(KAT)+'</select><label>Isi pengaduan</label><textarea name="isi" required></textarea><button class="b pri" type="submit">Kirim pengaduan</button></form></div>';
+};
+V.riwayat=async function(){
+  var a=await q(db.from("pengajuan").select("*").eq("user_id",me.id).order("created_at",{ascending:false}));
+  var b=await q(db.from("pengaduan").select("*").eq("user_id",me.id).order("created_at",{ascending:false}));
+  return '<div class="panel"><h3>Pengajuan layanan</h3>'+tbl(["Tanggal","Jenis","Status","Catatan petugas"],a.map(function(x){return '<tr><td>'+d(x.created_at)+'</td><td>'+esc(x.jenis)+'</td><td>'+badge(x.status)+'</td><td>'+esc(x.catatan||"-")+'</td></tr>'}))+'</div>'+
+  '<div class="panel"><h3>Pengaduan</h3>'+tbl(["Tanggal","Kategori","Isi","Status","Tanggapan"],b.map(function(x){return '<tr><td>'+d(x.created_at)+'</td><td>'+esc(x.kategori)+'</td><td>'+esc(x.isi)+'</td><td>'+badge(x.status)+'</td><td>'+esc(x.tanggapan||"-")+'</td></tr>'}))+'</div>';
+};
+V.dasbor=async function(){
+  var a=await q(db.from("pengajuan").select("status")),b=await q(db.from("pengaduan").select("status"));
+  var r=await q(db.from("pengajuan").select("*,profiles(nama)").order("created_at",{ascending:false}).limit(6));
+  var c=function(l,s){return l.filter(function(x){return x.status==s}).length};
+  return '<div class="stats">'+stat("Pengajuan baru",c(a,"baru"))+stat("Sedang diproses",c(a,"diproses"))+stat("Selesai",c(a,"selesai"))+stat("Pengaduan baru",c(b,"baru"))+'</div><div class="panel"><h3>Pengajuan terbaru</h3>'+
+  tbl(["Tanggal","Pemohon","Jenis","Status"],r.map(function(x){return '<tr><td>'+d(x.created_at)+'</td><td>'+esc(x.profiles&&x.profiles.nama)+'</td><td>'+esc(x.jenis)+'</td><td>'+badge(x.status)+'</td></tr>'}))+'</div>';
+};
+V.pengajuan=async function(){
+  var r=await q(db.from("pengajuan").select("*,profiles(nama,nik)").order("created_at",{ascending:false}));
+  return '<div class="panel"><h3>Pengajuan layanan warga</h3>'+tbl(["Tanggal","Pemohon","Jenis","Keperluan","Status","Catatan",""],r.map(function(x){
+    return '<tr data-id="'+x.id+'"><td>'+d(x.created_at)+'</td><td>'+esc(x.profiles&&x.profiles.nama)+'</td><td>'+esc(x.jenis)+'</td><td>'+esc(x.keperluan)+'</td><td><select class="f-st">'+opts(ST,x.status)+'</select></td><td><input class="f-ct" value="'+esc(x.catatan)+'"></td><td><button class="b" data-act="spj">Simpan</button></td></tr>'}))+'</div>';
+};
+V.pengaduan=async function(){
+  var r=await q(db.from("pengaduan").select("*,profiles(nama)").order("created_at",{ascending:false}));
+  return '<div class="panel"><h3>Pengaduan warga</h3>'+tbl(["Tanggal","Pelapor","Kategori","Isi","Status","Tanggapan",""],r.map(function(x){
+    return '<tr data-id="'+x.id+'"><td>'+d(x.created_at)+'</td><td>'+esc(x.profiles&&x.profiles.nama)+'</td><td>'+esc(x.kategori)+'</td><td>'+esc(x.isi)+'</td><td><select class="f-st">'+opts(ST,x.status)+'</select></td><td><input class="f-ct" value="'+esc(x.tanggapan)+'"></td><td><button class="b" data-act="sad">Simpan</button></td></tr>'}))+'</div>';
+};
+V.bantuan=async function(){
+  var r=await q(db.from("bantuan").select("*").order("id")),adm=me.role=="admin";
+  var add=adm?'<div class="panel"><h3>Tambah penerima</h3><form data-form="bantuan"><label>Nama</label><input name="nama" required><label>4 angka terakhir NIK</label><input name="nik4" required pattern="[0-9]{4}" maxlength="4" inputmode="numeric"><label>Jenis bantuan</label><input name="jenis" required><button class="b pri" type="submit">Tambah</button></form></div>':"";
+  return add+'<div class="panel"><h3>Daftar penerima bantuan</h3>'+tbl(["Nama","NIK (4 akhir)","Bantuan","Sudah diambil",""],r.map(function(x){
+    return '<tr data-id="'+x.id+'"><td>'+esc(x.nama)+'</td><td>'+esc(x.nik4)+'</td><td>'+esc(x.jenis)+'</td><td><input type="checkbox" class="f-ok" aria-label="Sudah diambil"'+(x.diambil?" checked":"")+'></td><td><button class="b" data-act="bnt">Simpan</button>'+(adm?' <button class="b dng" data-act="bdel">Hapus</button>':'')+'</td></tr>'}))+'</div>';
+};
+V.program=async function(){
+  var r=await q(db.from("program").select("*").order("id"));
+  return '<div class="panel"><h3>Tambah program</h3><form data-form="program"><label>Nama program</label><input name="nama" required><label>Persen terlaksana</label><input name="persen" type="number" min="0" max="100" value="0" required><button class="b pri" type="submit">Tambah</button></form></div>'+
+  '<div class="panel"><h3>Program tahunan</h3>'+tbl(["Program","Persen terlaksana",""],r.map(function(x){
+    return '<tr data-id="'+x.id+'"><td><input class="f-nm" value="'+esc(x.nama)+'"></td><td><input class="f-pc" type="number" min="0" max="100" value="'+x.persen+'"></td><td><button class="b" data-act="pgs">Simpan</button> <button class="b dng" data-act="pgd">Hapus</button></td></tr>'}))+'</div>';
+};
+V.pengumuman=async function(){
+  var r=await q(db.from("pengumuman").select("*").order("created_at",{ascending:false}));
+  return '<div class="panel"><h3>Tulis pengumuman</h3><form data-form="pengumuman"><label>Judul</label><input name="judul" required><label>Isi</label><textarea name="isi" required></textarea><button class="b pri" type="submit">Publikasikan</button></form></div>'+
+  '<div class="panel"><h3>Pengumuman terbit</h3>'+tbl(["Tanggal","Judul","Isi",""],r.map(function(x){return '<tr data-id="'+x.id+'"><td>'+d(x.created_at)+'</td><td>'+esc(x.judul)+'</td><td>'+esc(x.isi)+'</td><td><button class="b dng" data-act="pnd">Hapus</button></td></tr>'}))+'</div>';
+};
+V.pengguna=async function(){
+  var r=await q(db.from("profiles").select("*").order("created_at",{ascending:false}));
+  return '<div class="panel"><h3>Pengguna dan peran</h3><p class="hint" style="margin:-6px 0 12px">Untuk menjadikan seseorang petugas, minta ia mendaftar dulu, lalu ubah perannya di sini.</p>'+tbl(["Nama","NIK","Peran","Aktif",""],r.map(function(x){
+    var own=x.id==me.id,dis=own?" disabled":"";
+    return '<tr data-id="'+x.id+'"><td>'+esc(x.nama)+(own?" (Anda)":"")+'</td><td>'+esc(x.nik||"-")+'</td><td><select class="f-rl"'+dis+'>'+opts(ROLE,x.role)+'</select></td><td><input type="checkbox" class="f-ak" aria-label="Aktif"'+(x.aktif?" checked":"")+dis+'></td><td>'+(own?"":'<button class="b" data-act="usr">Simpan</button>')+'</td></tr>'}))+'</div>';
+};
+
+/* ---------- aksi ---------- */
+function val(tr,c){return tr.querySelector(c).value}
+async function upd(t,id,v){var r=await db.from(t).update(v).eq("id",id);r.error?toast(r.error.message,1):toast("Tersimpan")}
+async function del(t,id){if(!confirm("Hapus data ini?"))return;var r=await db.from(t).delete().eq("id",id);if(r.error)return toast(r.error.message,1);toast("Dihapus");go(view)}
+async function ins(t,o,ok,next){var r=await db.from(t).insert(o);if(r.error)return toast(r.error.message,1);toast(ok);go(next||view)}
+var A={
+ spj:function(tr){return upd("pengajuan",tr.dataset.id,{status:val(tr,".f-st"),catatan:val(tr,".f-ct"),updated_at:new Date().toISOString()})},
+ sad:function(tr){return upd("pengaduan",tr.dataset.id,{status:val(tr,".f-st"),tanggapan:val(tr,".f-ct")})},
+ bnt:function(tr){return upd("bantuan",tr.dataset.id,{diambil:tr.querySelector(".f-ok").checked})},
+ bdel:function(tr){return del("bantuan",tr.dataset.id)},
+ pgs:function(tr){return upd("program",tr.dataset.id,{nama:val(tr,".f-nm"),persen:+val(tr,".f-pc")})},
+ pgd:function(tr){return del("program",tr.dataset.id)},
+ pnd:function(tr){return del("pengumuman",tr.dataset.id)},
+ usr:function(tr){return upd("profiles",tr.dataset.id,{role:val(tr,".f-rl"),aktif:tr.querySelector(".f-ak").checked})}
+};
+var F={
+ ajukan:function(v){return ins("pengajuan",{user_id:me.id,jenis:v.jenis,keperluan:v.keperluan},"Pengajuan terkirim","riwayat")},
+ adu:function(v){return ins("pengaduan",{user_id:me.id,kategori:v.kategori,isi:v.isi},"Pengaduan terkirim","riwayat")},
+ bantuan:function(v){return ins("bantuan",{nama:v.nama,nik4:v.nik4,jenis:v.jenis},"Penerima ditambahkan")},
+ program:function(v){return ins("program",{nama:v.nama,persen:+v.persen},"Program ditambahkan")},
+ pengumuman:function(v){return ins("pengumuman",{judul:v.judul,isi:v.isi},"Pengumuman diterbitkan")}
+};
+boot();
+</script>
+</body>
+</html>

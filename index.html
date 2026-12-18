@@ -218,6 +218,7 @@ dialog h2{font-size:26px;margin-bottom:4px}
     <label for="u2">Kata sandi</label>
     <input id="u2" name="pass" type="password" required autocomplete="current-password">
     <button class="btn pri" type="submit">Masuk</button>
+    <p class="hint" style="text-align:center;margin-top:14px">Belum punya akun? <a href="app.html#daftar">Daftar sebagai warga</a></p>
     <div class="msg warn" id="loginMsg" role="status" hidden></div>
    </form>
   </div>
@@ -336,8 +337,12 @@ dialog h2{font-size:26px;margin-bottom:4px}
  </form>
 </dialog>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
 <script>
 /* ===== DATA DAN PENGATURAN: ubah bagian ini dengan data resmi ===== */
+var CFG = window.SV_CONFIG || {};
+var sb = (CFG.url && window.supabase) ? supabase.createClient(CFG.url, CFG.key) : null;
 var SAMPLE_DATA = true;   /* ubah menjadi false setelah data resmi dipakai */
 var WA_NUMBER = "";       /* nomor WhatsApp kantor desa, format 62812xxxxxxx */
 var PROGRAMS = [
@@ -368,18 +373,33 @@ var PENGAJUAN = [                  /* b = baru, p = sedang diproses, s = selesai
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 if(SAMPLE_DATA)document.querySelectorAll("[data-sample]").forEach(function(e){e.hidden=false;});
 
-var sum=0;
-document.getElementById("progList").innerHTML=PROGRAMS.map(function(x){
-  sum+=x.p;
-  return '<li><div class="top"><span>'+esc(x.n)+'</span><span>'+x.p+'%</span></div><div class="track" role="progressbar" aria-label="'+esc(x.n)+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+x.p+'"><div class="fill" style="width:'+x.p+'%"></div></div></li>';
-}).join("");
-document.getElementById("totalPct").textContent=Math.round(sum/PROGRAMS.length)+"%";
+function renderProg(){
+  var sum=0;
+  document.getElementById("progList").innerHTML=PROGRAMS.map(function(x){
+    sum+=x.p;
+    return '<li><div class="top"><span>'+esc(x.n)+'</span><span>'+x.p+'%</span></div><div class="track" role="progressbar" aria-label="'+esc(x.n)+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+x.p+'"><div class="fill" style="width:'+x.p+'%"></div></div></li>';
+  }).join("");
+  document.getElementById("totalPct").textContent=(PROGRAMS.length?Math.round(sum/PROGRAMS.length):0)+"%";
+}
+renderProg();
 
-var taken=BANTUAN.filter(function(x){return x.s;}).length;
-document.getElementById("bantuanSum").textContent=taken+" dari "+BANTUAN.length+" penerima sudah mengambil bantuan.";
-document.getElementById("slides").innerHTML=BANTUAN.map(function(x){
-  return '<article class="rc"><h3>'+esc(x.n)+'</h3><p class="nik">NIK ************'+esc(x.nik4)+'</p><p class="j">'+esc(x.j)+'</p><span class="st '+(x.s?'ok':'no')+'">'+(x.s?'Sudah diambil':'Belum diambil')+'</span></article>';
-}).join("");
+function renderBantuan(){
+  var taken=BANTUAN.filter(function(x){return x.s;}).length;
+  document.getElementById("bantuanSum").textContent=taken+" dari "+BANTUAN.length+" penerima sudah mengambil bantuan.";
+  document.getElementById("slides").innerHTML=BANTUAN.map(function(x){
+    return '<article class="rc"><h3>'+esc(x.n)+'</h3><p class="nik">NIK ************'+esc(x.nik4)+'</p><p class="j">'+esc(x.j)+'</p><span class="st '+(x.s?'ok':'no')+'">'+(x.s?'Sudah diambil':'Belum diambil')+'</span></article>';
+  }).join("");
+}
+renderBantuan();
+/* ambil data resmi dari database bila sudah tersambung dan sudah terisi */
+if(sb){
+  sb.from("program").select("*").order("id").then(function(r){
+    if(!r.error&&r.data.length){PROGRAMS=r.data.map(function(x){return {n:x.nama,p:x.persen};});renderProg();document.querySelectorAll("#program [data-sample]").forEach(function(e){e.hidden=true;});}
+  });
+  sb.from("bantuan").select("*").order("id").then(function(r){
+    if(!r.error&&r.data.length){BANTUAN=r.data.map(function(x){return {n:x.nama,nik4:x.nik4,j:x.jenis,s:x.diambil};});renderBantuan();document.querySelectorAll("#bantuan [data-sample]").forEach(function(e){e.hidden=true;});}
+  });
+}
 var sl=document.getElementById("slides"),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 function go(d){sl.scrollBy({left:d*sl.clientWidth*0.8,behavior:calm?"auto":"smooth"});}
 document.getElementById("prev").onclick=function(){go(-1);};
@@ -404,16 +424,22 @@ document.getElementById("next").onclick=function(){go(1);};
 /* login: situs ini statis, jadi belum ada pengecekan akun ke server */
 document.getElementById("login").addEventListener("submit",function(e){
   e.preventDefault();
-  var u=this.user.value.trim(),m=document.getElementById("loginMsg");
+  var u=this.user.value.trim(),pw=this.pass.value,m=document.getElementById("loginMsg"),nik=/^\d{16}$/.test(u);
   m.hidden=false;
-  if(!(/^\d{16}$/.test(u)||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(u))){m.textContent="Isi 16 angka NIK atau alamat email yang valid.";return;}
-  m.textContent="Sistem akun belum tersambung ke server, sehingga login belum dapat diproses. Hubungi kantor Desa Plawangan untuk pendaftaran akun.";
+  if(!(nik||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(u))){m.textContent="Isi 16 angka NIK atau alamat email yang valid.";return;}
+  if(!sb){m.textContent="Sistem akun belum disambungkan ke database. Isi config.js terlebih dahulu.";return;}
+  m.textContent="Memeriksa akun...";
+  sb.auth.signInWithPassword({email:nik?u+"@nik.plawangan.id":u,password:pw}).then(function(r){
+    if(r.error){m.textContent="NIK, email, atau kata sandi salah.";return;}
+    location.href="app.html";
+  });
 });
 
 var dlg=document.getElementById("dlgForm"),fm=document.getElementById("formLayanan"),fmsg=document.getElementById("formMsg");
 document.querySelectorAll("[data-open]").forEach(function(b){
   b.addEventListener("click",function(){
     document.getElementById("formJudul").textContent=b.dataset.jenis;
+    if(sb){location.href="app.html#"+(b.dataset.jenis=="Laporkan Pengaduan"?"adu":"ajukan");return;}
     fm.dataset.kind=b.dataset.jenis;fmsg.hidden=true;dlg.showModal();
   });
 });
