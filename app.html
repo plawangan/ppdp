@@ -136,7 +136,7 @@ async function boot(){
   var s=await db.auth.getSession();
   if(!s.data.session)return authScreen();
   var r=await db.from("profiles").select("*").eq("id",s.data.session.user.id).single();
-  if(r.error||!r.data){await db.auth.signOut();return authScreen("Profil akun tidak ditemukan. Hubungi administrator desa.")}
+  if(r.error||!r.data){await db.auth.signOut();return authScreen("Profil akun tidak ditemukan. Hubungi administrator desa."+(r.error?" Detail: "+r.error.message:""))}
   if(!r.data.aktif){await db.auth.signOut();return authScreen("Akun dinonaktifkan. Hubungi administrator desa.")}
   me=r.data;shell();
   var h=location.hash.slice(1),first=MENU[me.role][0][0];
@@ -218,9 +218,10 @@ V.pengumuman=async function(){
 };
 V.pengguna=async function(){
   var r=await q(db.from("profiles").select("*").order("created_at",{ascending:false}));
-  return '<div class="panel"><h3>Pengguna dan peran</h3><p class="hint" style="margin:-6px 0 12px">Untuk menjadikan seseorang petugas, minta ia mendaftar dulu, lalu ubah perannya di sini.</p>'+tbl(["Nama","NIK","Peran","Aktif",""],r.map(function(x){
+  var add='<div class="panel"><h3>Tambah pengguna</h3><form data-form="pengguna"><label>Nama lengkap</label><input name="nama" required><label>NIK (16 angka) atau email</label><input name="id" required><label>Kata sandi awal (minimal 8 karakter)</label><input name="pass" type="text" minlength="8" required><label>Peran</label><select name="role">'+opts(ROLE,"warga")+'</select><button class="b pri" type="submit">Tambah pengguna</button></form><p class="hint">Sampaikan NIK atau email dan kata sandi awal kepada yang bersangkutan.</p></div>';
+  return add+'<div class="panel"><h3>Pengguna dan peran</h3>'+tbl(["Nama","NIK","Peran","Aktif",""],r.map(function(x){
     var own=x.id==me.id,dis=own?" disabled":"";
-    return '<tr data-id="'+x.id+'"><td>'+esc(x.nama)+(own?" (Anda)":"")+'</td><td>'+esc(x.nik||"-")+'</td><td><select class="f-rl"'+dis+'>'+opts(ROLE,x.role)+'</select></td><td><input type="checkbox" class="f-ak" aria-label="Aktif"'+(x.aktif?" checked":"")+dis+'></td><td>'+(own?"":'<button class="b" data-act="usr">Simpan</button>')+'</td></tr>'}))+'</div>';
+    return '<tr data-id="'+x.id+'"><td><input class="f-nm" value="'+esc(x.nama)+'"'+(own?"":"")+'></td><td><input class="f-nk" value="'+esc(x.nik)+'" maxlength="16" inputmode="numeric"></td><td><select class="f-rl"'+dis+'>'+opts(ROLE,x.role)+'</select></td><td><input type="checkbox" class="f-ak" aria-label="Aktif"'+(x.aktif?" checked":"")+dis+'></td><td><button class="b" data-act="usr">Simpan</button>'+(own?' <span class="hint">Anda</span>':'')+'</td></tr>'}))+'</div>';
 };
 
 /* ---------- aksi ---------- */
@@ -236,14 +237,25 @@ var A={
  pgs:function(tr){return upd("program",tr.dataset.id,{nama:val(tr,".f-nm"),persen:+val(tr,".f-pc")})},
  pgd:function(tr){return del("program",tr.dataset.id)},
  pnd:function(tr){return del("pengumuman",tr.dataset.id)},
- usr:function(tr){return upd("profiles",tr.dataset.id,{role:val(tr,".f-rl"),aktif:tr.querySelector(".f-ak").checked})}
+ usr:function(tr){var nk=val(tr,".f-nk").trim();if(nk&&!/^\d{16}$/.test(nk))return toast("NIK harus 16 angka.",1);return upd("profiles",tr.dataset.id,{nama:val(tr,".f-nm").trim(),nik:nk||null,role:val(tr,".f-rl"),aktif:tr.querySelector(".f-ak").checked})}
 };
 var F={
  ajukan:function(v){return ins("pengajuan",{user_id:me.id,jenis:v.jenis,keperluan:v.keperluan},"Pengajuan terkirim","riwayat")},
  adu:function(v){return ins("pengaduan",{user_id:me.id,kategori:v.kategori,isi:v.isi},"Pengaduan terkirim","riwayat")},
  bantuan:function(v){return ins("bantuan",{nama:v.nama,nik4:v.nik4,jenis:v.jenis},"Penerima ditambahkan")},
  program:function(v){return ins("program",{nama:v.nama,persen:+v.persen},"Program ditambahkan")},
- pengumuman:function(v){return ins("pengumuman",{judul:v.judul,isi:v.isi},"Pengumuman diterbitkan")}
+ pengumuman:function(v){return ins("pengumuman",{judul:v.judul,isi:v.isi},"Pengumuman diterbitkan")},
+ pengguna:async function(v){
+  var id=v.id.trim(),nik=/^\d{16}$/.test(id);
+  if(!nik&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(id))return toast("Isi 16 angka NIK atau email yang valid.",1);
+  /* klien sementara tanpa sesi, agar sesi administrator tidak tergantikan */
+  var tmp=supabase.createClient(C.url,C.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:"sv-tmp"}});
+  var s=await tmp.auth.signUp({email:toEmail(id),password:v.pass,options:{data:{nama:v.nama.trim(),nik:nik?id:""}}});
+  if(s.error)return toast(/database error/i.test(s.error.message)?"NIK ini sudah terdaftar.":s.error.message,1);
+  if(!s.data.user||(s.data.user.identities&&!s.data.user.identities.length))return toast("NIK atau email ini sudah terdaftar.",1);
+  if(v.role!="warga"){var u=await db.from("profiles").update({role:v.role}).eq("id",s.data.user.id);if(u.error)return toast("Akun dibuat, tetapi peran gagal diubah: "+u.error.message,1)}
+  toast("Pengguna ditambahkan");go(view);
+ }
 };
 boot();
 </script>
