@@ -6,7 +6,7 @@
 <title>SMART VILLAGE | Sistem Pelayanan Publik Desa Plawangan</title>
 <meta name="description" content="SMART VILLAGE adalah platform pelayanan digital Pemerintah Desa Plawangan untuk mengakses layanan administrasi, informasi, dan pembangunan desa.">
 <meta name="author" content="Pemerintah Desa Plawangan">
-<meta name="theme-color" content="#0F172A">
+<meta name="theme-color" content="#059669">
 <meta property="og:title" content="SMART VILLAGE | Sistem Pelayanan Publik Desa Plawangan">
 <meta property="og:description" content="Melayani Lebih Mudah, Cepat, dan Transparan.">
 <meta property="og:type" content="website">
@@ -15,44 +15,45 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--em:#059669;--em-d:#047857;--navy:#0F172A;--navy-2:#1E293B;--white:#FFFFFF;--gray:#F8FAFC;--line:#E2E8F0;--muted:#475569}
+:root{--em:#059669;--em-d:#047857;--green:#065F46;--navy:#0F172A;--navy-2:#1E293B;--white:#FFFFFF;--gray:#F8FAFC;--line:#E2E8F0;--muted:#475569}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{font-family:Figtree,system-ui,sans-serif;color:var(--navy);background:var(--white);line-height:1.6;font-size:17px}
 h1,h2,h3{font-family:'Bricolage Grotesque',Figtree,system-ui,sans-serif;line-height:1.1;letter-spacing:-.02em}
 :focus-visible{outline:3px solid var(--em);outline-offset:3px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-header{position:sticky;top:0;z-index:20;background:var(--navy);color:var(--white);border-bottom:1px solid var(--navy-2)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
-.mark{width:40px;height:40px;border-radius:10px;background:var(--em);display:grid;place-items:center;flex:none}
-.brand b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:19px;line-height:1.1}
-.brand small{display:block;font-size:12.5px;color:#CBD5E1;line-height:1.2}
-nav{display:flex;gap:24px;font-size:15px;font-weight:500}
-nav a{text-decoration:none;color:#E2E8F0}
-nav a:hover{color:#6EE7B7}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border-radius:10px;border:2px solid transparent;font:600 16px Figtree,sans-serif;cursor:pointer;text-decoration:none;transition:background .15s,border-color .15s}
-.btn.pri{background:var(--em);color:var(--white)}
-.btn.pri:hover{background:var(--em-d)}
-.btn.sec{background:transparent;color:var(--white);border-color:#64748B}
-.btn.sec:hover{border-color:#6EE7B7}
-.btn.sm{padding:9px 16px;font-size:15px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--green)}
+.brand svg{width:56px;height:48px}
+.brand b{font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:800;letter-spacing:-.01em}
+nav{display:flex;gap:6px;font-weight:500;margin-left:auto}
+nav a{text-decoration:none;color:var(--navy);padding:26px 12px 22px;border-bottom:3px solid transparent}
+nav a:hover,nav a.on{color:var(--green);border-color:var(--em)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:10px;border:2px solid var(--green);font:600 17px Figtree,sans-serif;cursor:pointer;text-decoration:none;transition:background .15s,color .15s}
+.btn.pri{background:var(--green);color:var(--white)}
+.btn.pri:hover{background:var(--navy)}
+.btn.out{background:var(--white);color:var(--green)}
+.btn.out:hover{background:#ECFDF5}
+.btn.sm{padding:9px 18px;font-size:15px}
 /* hero */
-.hero{position:relative;background:var(--navy);color:var(--white);overflow:hidden}
+.hero{position:relative;background:var(--gray);overflow:hidden}
 .hero>svg{position:absolute;inset:0;width:100%;height:100%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,23,42,.92) 0%,rgba(15,23,42,.62) 55%,rgba(15,23,42,.3) 100%)}
-.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-top:72px;padding-bottom:72px;min-height:calc(100vh - 68px)}
-.hero .kicker{color:#6EE7B7;font-weight:600;margin-bottom:14px}
-.hero h1{font-size:clamp(38px,5.4vw,62px);font-weight:800}
-.hero h1 span{display:block;font-size:.4em;font-weight:600;color:#E2E8F0;margin-top:14px;letter-spacing:-.01em}
-.hero .lead{margin:20px 0 10px;max-width:50ch;color:#E2E8F0;font-size:18px}
-.hero .tag{font-style:italic;color:#6EE7B7;margin-bottom:28px}
-.ctas{display:flex;flex-wrap:wrap;gap:12px}
-.login{background:var(--white);color:var(--navy);border-radius:16px;padding:30px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#F8FAFC 0%,rgba(248,250,252,.94) 34%,rgba(248,250,252,0) 60%)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding-top:64px;padding-bottom:64px;min-height:600px}
+.kick{font-size:19px;font-weight:600;color:var(--em-d);margin-bottom:6px}
+.hero h1{font-size:clamp(46px,6.4vw,76px);font-weight:800;color:var(--green)}
+.hero h2{font-size:clamp(26px,3.2vw,38px);font-weight:800;margin:14px 0 16px;max-width:15ch}
+.hero .lead{max-width:46ch;color:var(--muted);font-size:18px;margin-bottom:10px}
+.hero .tag{font-style:italic;font-size:19px;margin-bottom:28px}
+.ctas{display:flex;flex-wrap:wrap;gap:14px}
+.login{background:var(--white);border-radius:16px;padding:30px;border-top:5px solid var(--em);box-shadow:0 18px 50px rgba(15,23,42,.22)}
 .login h2{font-size:26px;margin-bottom:4px}
-.login .d{color:var(--muted);font-size:15px;margin-bottom:6px}
+.login .d{color:var(--muted);font-size:15px}
 label{display:block;font-weight:600;font-size:15px;margin:16px 0 6px}
-input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid #CBD5E1;border-radius:10px;font:inherit;background:var(--white);color:var(--navy)}
+input,textarea{width:100%;padding:12px 14px;border:1.5px solid #CBD5E1;border-radius:10px;font:inherit;background:var(--white);color:var(--navy)}
 textarea{min-height:100px;resize:vertical}
 .login .btn{width:100%;margin-top:22px}
 .hint{font-size:14px;color:var(--muted);margin-top:6px}
@@ -60,32 +61,44 @@ textarea{min-height:100px;resize:vertical}
 .msg.warn{background:#FEF3C7;color:#92400E}
 .msg[hidden]{display:none}
 /* sections */
-section.s{padding:84px 0}
+section.s{padding:80px 0}
 section.alt{background:var(--gray)}
-.s h2.t{font-size:clamp(30px,4vw,42px);font-weight:800;max-width:22ch}
-.s .sub{color:var(--muted);margin:14px 0 40px;max-width:62ch}
-.info{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:24px}
+.s h2.t{font-size:clamp(30px,4vw,42px);font-weight:800;position:relative;padding-bottom:16px;margin-bottom:22px}
+.s h2.t::after{content:"";position:absolute;left:0;bottom:0;width:56px;height:4px;border-radius:2px;background:var(--em)}
+.s .sub{color:var(--muted);margin:0 0 36px;max-width:62ch}
+.card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:0 2px 10px rgba(15,23,42,.05)}
 .card h3{font-size:19px;margin:14px 0 8px}
 .card p{color:var(--muted);font-size:15.5px}
-.ico{width:44px;height:44px;border-radius:10px;background:#D1FAE5;display:grid;place-items:center}
-.ico svg{width:24px;height:24px;stroke:var(--em-d);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico{width:48px;height:48px;border-radius:12px;background:#D1FAE5;color:var(--green);display:grid;place-items:center;flex:none}
+.info{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc{display:grid;grid-template-columns:48px 1fr 20px;gap:4px 16px;align-items:start;text-align:left;font:inherit;color:inherit;text-decoration:none;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.svc:hover{border-color:var(--em);box-shadow:0 6px 20px rgba(5,150,105,.15)}
+.svc .ico{grid-row:span 2}
+.svc h3{margin:0;align-self:center;font-size:20px}
+.svc p{grid-column:2}
+.svc .ch{grid-row:span 2;align-self:end;color:var(--green)}
+.svc .ch svg{width:20px;height:20px}
 .sample{background:#FEF3C7;color:#92400E;border-radius:10px;padding:10px 14px;font-size:14.5px;margin-bottom:28px}
-/* program */
+.alur{background:var(--navy);color:var(--white);padding:68px 0}
+.alur h2{font-size:clamp(28px,3.6vw,38px);font-weight:800;margin-bottom:8px}
+.alur .sub{color:#CBD5E1;margin:0 0 36px}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:14px;padding-top:22px;border-top:2px solid #334155}
+.steps .n{width:44px;height:44px;border-radius:50%;background:var(--em);display:grid;place-items:center;font-weight:600}
+.steps strong{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:21px}
+.steps span.d{color:#CBD5E1;font-size:16px}
 .total{display:flex;align-items:baseline;gap:14px;margin-bottom:28px;flex-wrap:wrap}
-.total b{font-family:'Bricolage Grotesque',sans-serif;font-size:56px;line-height:1;color:var(--em-d)}
+.total b{font-family:'Bricolage Grotesque',sans-serif;font-size:56px;line-height:1;color:var(--green)}
 .prog{list-style:none;padding:0;border-top:1px solid var(--line)}
 .prog li{padding:20px 0;border-bottom:1px solid var(--line)}
 .prog .top{display:flex;justify-content:space-between;gap:16px;font-weight:600;margin-bottom:10px}
 .track{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
 .fill{height:100%;background:var(--em);border-radius:6px}
-/* slider */
-.ctl{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
-.ctl .sub{margin:10px 0 0}
-.arrows{display:flex;gap:10px}
-.arrows button{width:46px;height:46px;border-radius:50%;border:1.5px solid #CBD5E1;background:var(--white);cursor:pointer;display:grid;place-items:center}
+.ctl{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.arrows{display:flex;gap:10px;margin-bottom:36px}
+.arrows button{width:46px;height:46px;border-radius:50%;border:1.5px solid #CBD5E1;background:var(--white);cursor:pointer;display:grid;place-items:center;color:var(--navy)}
 .arrows button:hover{border-color:var(--em)}
-.arrows svg{width:20px;height:20px;stroke:var(--navy);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .slides{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;scrollbar-width:thin}
 .rc{flex:0 0 min(300px,82%);scroll-snap-align:start;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:22px}
 .rc h3{font-size:20px}
@@ -95,6 +108,35 @@ section.alt{background:var(--gray)}
 .st::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
 .st.ok{background:#D1FAE5;color:#065F46}
 .st.no{background:#FEF3C7;color:#92400E}
+/* dasbor */
+.dash{display:grid;grid-template-columns:220px 1fr;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 14px 40px rgba(15,23,42,.14);background:var(--white)}
+.side{background:var(--navy);color:var(--white);padding:22px 14px}
+.side .lg{display:flex;align-items:center;gap:8px;margin:0 6px 26px;color:#6EE7B7}
+.side .lg svg{width:44px;height:38px}
+.side .lg b{display:block;color:var(--white);font-family:'Bricolage Grotesque',sans-serif;line-height:1.1}
+.side .lg small{color:#CBD5E1;font-size:12.5px}
+.side a{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:10px;color:#E2E8F0;text-decoration:none;font-size:15.5px;margin-bottom:6px}
+.side a.on{background:var(--em);color:var(--white);font-weight:600}
+.dm{padding:24px;background:var(--gray)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.dh h3{font-size:28px}
+.pill{padding:5px 12px;border-radius:8px;font-size:14px;font-weight:600;background:#D1FAE5;color:#065F46}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.stat{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat div{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;line-height:1.2}
+.stat .ico{width:38px;height:38px}
+.stat b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:38px;margin-top:8px;line-height:1}
+.stat.y .ico{background:#FEF3C7;color:#B45309}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:18px}
+.panel h4{font-family:'Bricolage Grotesque',sans-serif;font-size:19px;margin-bottom:12px}
+.panel svg.ch{width:100%;height:auto;display:block}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;background:#EEF2F6;padding:10px 12px;font-weight:600}
+td{padding:11px 12px;border-bottom:1px solid var(--line)}
+td:first-child{display:flex;align-items:center;gap:10px}
+td:first-child svg{width:18px;height:18px;color:var(--muted)}
+.sb{padding:4px 12px;border-radius:8px;font-size:14px;font-weight:600;white-space:nowrap}
+.sb.b{background:#DBEAFE;color:#1E40AF}.sb.p{background:#FEF3C7;color:#92400E}.sb.s{background:#D1FAE5;color:#065F46}
 footer{background:var(--navy);color:#CBD5E1;padding:44px 0;font-size:15px}
 footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 footer b{color:var(--white);font-family:'Bricolage Grotesque',sans-serif;font-size:18px}
@@ -103,71 +145,68 @@ dialog::backdrop{background:rgba(15,23,42,.6)}
 dialog form{padding:28px}
 dialog h2{font-size:26px;margin-bottom:4px}
 .row{display:flex;gap:10px;margin-top:22px;justify-content:flex-end}
-.row .btn.sec{color:var(--navy);border-color:#CBD5E1}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.alur{background:var(--navy);color:var(--white);padding:68px 0}
-.alur h2{font-size:clamp(28px,3.6vw,38px);font-weight:800;margin-bottom:8px}
-.alur .sub{color:#CBD5E1;margin:0 0 36px}
-.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.steps li{display:grid;grid-template-columns:44px 1fr;gap:14px;padding-top:22px;border-top:2px solid #334155}
-.steps .n{width:44px;height:44px;border-radius:50%;background:var(--em);display:grid;place-items:center;font-weight:600}
-.steps strong{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:21px}
-.steps span.d{color:#CBD5E1;font-size:16px}
-@media(max-width:900px){
- .g3,.steps{grid-template-columns:1fr}
- nav{display:none}
- .hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:48px;padding-bottom:48px}
- .info{grid-template-columns:1fr 1fr}
+@media(max-width:980px){
+ nav{display:none}.bar .btn{margin-left:auto}
+ .hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:44px;padding-bottom:44px}
+ .hero::after{background:linear-gradient(180deg,rgba(248,250,252,.96) 0%,rgba(248,250,252,.9) 60%,rgba(248,250,252,.7) 100%)}
+ .info{grid-template-columns:1fr 1fr}.g3,.steps{grid-template-columns:1fr}
+ .dash{grid-template-columns:1fr}.side{display:none}
 }
-@media(max-width:520px){.info{grid-template-columns:1fr}.brand small{display:none}}
+@media(max-width:560px){.info,.stats{grid-template-columns:1fr}.brand b{font-size:20px}.brand svg{width:44px}.btn{width:100%}.bar .btn{width:auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="logo" viewBox="0 0 64 56"><path d="M30 24C22 24 15 18 16 8c8-1 14 4 14 16z" fill="#34D399"/><path d="M33 22c0-9 5-15 14-16 1 9-5 15-14 16z" fill="#059669"/><path d="M32 26 12 42h6v10h28V42h6z" fill="#059669"/><path d="M4 53c14-4 34-5 56-1-20 6-40 6-56 1z" fill="#34D399"/><rect x="28" y="42" width="8" height="10" fill="#fff"/></symbol>
+</svg>
 
 <header>
  <div class="wrap bar">
-  <a class="brand" href="#beranda" aria-label="SMART VILLAGE, Sistem Pelayanan Publik Desa Plawangan">
-   <span class="mark"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5 5 15h3.5v11h15V15H27z" fill="#fff"/><rect x="13" y="18" width="6" height="8" fill="#059669"/></svg></span>
-   <span><b>SMART VILLAGE</b><small>Sistem Pelayanan Publik Desa Plawangan</small></span>
-  </a>
+  <a class="brand" href="#beranda" aria-label="SMART VILLAGE, Sistem Pelayanan Publik Desa Plawangan"><svg><use href="#logo"/></svg><b>SMART VILLAGE</b></a>
   <nav aria-label="Navigasi utama">
+   <a href="#beranda" class="on">Beranda</a>
    <a href="#informasi">Informasi Desa</a>
    <a href="#layanan">Layanan</a>
-   <a href="#program">Program Tahunan</a>
-   <a href="#bantuan">Penerima Bantuan</a>
+   <a href="#program">Program</a>
+   <a href="#bantuan">Bantuan</a>
   </nav>
-  <a class="btn pri sm" href="#login">Masuk ke Akun</a>
+  <a class="btn out sm" href="#login"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg>Masuk</a>
  </div>
 </header>
 
 <main id="beranda">
  <section class="hero">
-  <!-- Ilustrasi desa. Untuk memakai foto asli, unggah foto ke repository (misalnya desa.jpg) lalu ganti blok svg ini dengan: <img src="desa.jpg" alt="Desa Plawangan" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"> -->
-  <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustrasi pemandangan Desa Plawangan: persawahan, rumah, dan perbukitan">
-   <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F172A"/><stop offset=".55" stop-color="#0E5F4F"/><stop offset="1" stop-color="#34D399"/></linearGradient></defs>
-   <rect width="1200" height="700" fill="url(#sky)"/>
-   <circle cx="930" cy="190" r="58" fill="#FDE68A" opacity=".9"/>
-   <path d="M0 430 L170 270 L320 400 L520 220 L720 410 L900 300 L1200 450 V700 H0Z" fill="#065F46"/>
-   <path d="M0 500 Q300 430 600 490 T1200 470 V700 H0Z" fill="#047857"/>
-   <path d="M0 560 Q320 510 640 550 T1200 540 V700 H0Z" fill="#059669"/>
-   <path d="M0 610 Q340 575 700 600 T1200 590 V700 H0Z" fill="#10B981"/>
-   <g fill="#F8FAFC"><rect x="640" y="470" width="70" height="46"/><rect x="760" y="490" width="56" height="38"/><rect x="520" y="500" width="50" height="34"/></g>
-   <g fill="#0F172A"><path d="M630 470 675 428 720 470z"/><path d="M750 490 788 456 826 490z"/><path d="M512 500 545 470 578 500z"/></g>
-   <g fill="#0F172A"><rect x="672" y="490" width="14" height="26"/></g>
-   <g stroke="#064E3B" stroke-width="7" stroke-linecap="round"><path d="M430 560 V500M960 540 V480"/></g>
-   <g stroke="#064E3B" stroke-width="5" fill="none" stroke-linecap="round"><path d="M430 502 Q410 490 395 498M430 502 Q450 488 468 498M960 482 Q940 470 925 478M960 482 Q980 468 998 478"/></g>
+  <!-- Ilustrasi desa. Untuk foto asli: unggah foto (misalnya desa.jpg) lalu ganti blok svg ini dengan: <img src="desa.jpg" alt="Desa Plawangan" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"> -->
+  <svg viewBox="0 0 1200 640" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Ilustrasi Desa Plawangan: Balai Desa, rumah, pohon, dan persawahan di kaki bukit">
+   <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE9F2"/><stop offset="1" stop-color="#F4FBF8"/></linearGradient></defs>
+   <rect width="1200" height="640" fill="url(#sky)"/>
+   <g fill="#fff" opacity=".85"><ellipse cx="420" cy="90" rx="90" ry="22"/><ellipse cx="900" cy="70" rx="110" ry="24"/></g>
+   <path d="M330 400 560 200l90 70 110-110 260 240z" fill="#7CC6B5"/>
+   <path d="M0 430Q300 350 620 410T1200 380V640H0z" fill="#A7D98B"/>
+   <g fill="#3E9B4F"><circle cx="540" cy="330" r="48"/><circle cx="590" cy="300" r="44"/><circle cx="930" cy="330" r="52"/><circle cx="985" cy="360" r="42"/><circle cx="440" cy="380" r="36"/></g>
+   <g fill="#2F8A45"><circle cx="560" cy="355" r="34"/><circle cx="905" cy="365" r="36"/></g>
+   <rect x="598" y="236" width="4" height="120" fill="#94A3B8"/><rect x="602" y="238" width="40" height="13" fill="#DC2626"/><rect x="602" y="251" width="40" height="13" fill="#fff"/>
+   <g><path d="M640 350 770 305 900 350 890 366H650z" fill="#B4533C"/><rect x="655" y="366" width="230" height="100" fill="#F3E3C3"/><rect x="700" y="376" width="140" height="26" rx="3" fill="#fff"/><text x="770" y="387" font-size="10" font-weight="700" text-anchor="middle" fill="#0F172A" font-family="Figtree,sans-serif">BALAI DESA</text><text x="770" y="398" font-size="10" font-weight="700" text-anchor="middle" fill="#0F172A" font-family="Figtree,sans-serif">PLAWANGAN</text>
+    <g fill="#E2C98F"><rect x="668" y="406" width="10" height="60"/><rect x="718" y="406" width="10" height="60"/><rect x="812" y="406" width="10" height="60"/><rect x="862" y="406" width="10" height="60"/></g>
+    <rect x="750" y="414" width="40" height="52" fill="#3B2A20"/><g fill="#5B8DB8"><rect x="684" y="420" width="24" height="26"/><rect x="832" y="420" width="24" height="26"/></g></g>
+   <g><path d="M470 430 520 398 570 430z" fill="#B4533C"/><rect x="480" y="430" width="80" height="44" fill="#F3E3C3"/><rect x="496" y="442" width="16" height="16" fill="#5B8DB8"/><rect x="530" y="442" width="16" height="30" fill="#3B2A20"/></g>
+   <g><path d="M930 440 975 410 1020 440z" fill="#B4533C"/><rect x="940" y="440" width="70" height="40" fill="#F3E3C3"/><rect x="965" y="452" width="16" height="28" fill="#3B2A20"/></g>
+   <path d="M0 500Q300 450 640 500T1200 480V640H0z" fill="#7DC25A"/>
+   <path d="M740 468C730 520 600 540 430 640H600C690 570 810 530 830 468z" fill="#EFE8D3"/>
+   <path d="M0 580Q300 540 640 590T1200 560V640H0z" fill="#5FAE45"/>
+   <g fill="#2F8A45"><circle cx="1090" cy="300" r="60"/><circle cx="1150" cy="360" r="50"/></g><rect x="1100" y="330" width="14" height="180" fill="#7C4A2A"/>
   </svg>
   <div class="wrap">
    <div>
-    <p class="kicker">Pemerintah Desa Plawangan</p>
-    <h1>Selamat Datang di SMART VILLAGE<span>Sistem Pelayanan Publik Desa Plawangan</span></h1>
+    <p class="kick">Selamat Datang di</p>
+    <h1>SMART VILLAGE</h1>
+    <h2>Sistem Pelayanan Publik Desa Plawangan</h2>
     <p class="lead">Platform pelayanan digital untuk mempermudah masyarakat dalam mengakses layanan administrasi, informasi, dan pembangunan desa.</p>
     <p class="tag">“Melayani Lebih Mudah, Cepat, dan Transparan”</p>
     <div class="ctas">
-     <button class="btn pri" data-open="dlgForm" data-jenis="Ajukan Layanan">Ajukan Layanan</button>
-     <button class="btn pri" data-open="dlgForm" data-jenis="Laporkan Pengaduan">Laporkan Pengaduan</button>
-     <a class="btn sec" href="#informasi">Informasi Desa</a>
+     <button class="btn pri" data-open="dlgForm" data-jenis="Ajukan Layanan"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 13h7M9 17h5"/></svg>Ajukan Layanan</button>
+     <button class="btn out" data-open="dlgForm" data-jenis="Laporkan Pengaduan"><svg class="i" viewBox="0 0 24 24"><path d="M3 11v3l12 5V6z"/><path d="M18 9v6M6 15l1 5h3"/></svg>Laporkan Pengaduan</button>
     </div>
    </div>
    <form class="login" id="login" novalidate>
@@ -189,29 +228,25 @@ dialog h2{font-size:26px;margin-bottom:4px}
    <h2 class="t">Informasi Desa Plawangan</h2>
    <p class="sub">Pemerintah Desa Plawangan menyediakan informasi publik agar warga dapat mengikuti kegiatan dan layanan desa dengan terbuka.</p>
    <div class="info">
-    <article class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10l8-6 8 6v10z"/><path d="M9 20v-6h6v6"/></svg></div><h3>Profil dan pemerintahan</h3><p>Struktur perangkat desa dan wilayah pelayanan.</p></article>
-    <article class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div><h3>Pengumuman dan kegiatan</h3><p>Kabar terbaru dari Pemerintah Desa Plawangan.</p></article>
-    <article class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></div><h3>Layanan administrasi</h3><p>Surat keterangan, pengantar kependudukan, dan perizinan.</p></article>
-    <article class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Kontak kantor desa</h3><p>Hubungi petugas untuk bertanya langsung.</p></article>
+    <article class="card"><div class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M4 20V10l8-6 8 6v10z"/><path d="M9 20v-6h6v6"/></svg></div><h3>Profil dan pemerintahan</h3><p>Struktur perangkat desa dan wilayah pelayanan.</p></article>
+    <article class="card"><div class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div><h3>Pengumuman dan kegiatan</h3><p>Kabar terbaru dari Pemerintah Desa Plawangan.</p></article>
+    <article class="card"><div class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></div><h3>Layanan administrasi</h3><p>Surat keterangan, pengantar kependudukan, dan perizinan.</p></article>
+    <article class="card"><div class="ico"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Kontak kantor desa</h3><p>Hubungi petugas untuk bertanya langsung.</p></article>
    </div>
   </div>
  </section>
 
  <section class="s alt" id="layanan">
   <div class="wrap">
-   <h2 class="t">Layanan untuk warga Desa Plawangan</h2>
+   <h2 class="t">Layanan Warga</h2>
    <p class="sub">Pilih layanan yang Anda butuhkan. Persyaratan dikonfirmasi oleh petugas desa saat pengajuan diproses.</p>
    <div class="g3">
-    <article class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></div><h3>Surat Keterangan</h3><p>Domisili, usaha, tidak mampu, dan keterangan lain yang diterbitkan desa.</p></article>
-    <article class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M14 10h4M14 14h4M6 16c.6-1.5 5.4-1.5 6 0"/></svg></div><h3>Pengantar Kependudukan</h3><p>Pengantar untuk KTP, Kartu Keluarga, akta, dan perubahan data penduduk.</p></article>
-    <article class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M10 21v-5h4v5"/></svg></div><h3>Pengantar Perizinan</h3><p>Pengantar untuk izin usaha, acara, dan keperluan ke kecamatan atau instansi lain.</p></article>
-    <article class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div><h3>Pengaduan Warga</h3><p>Sampaikan keluhan tentang pelayanan, fasilitas umum, atau lingkungan.</p></article>
-    <article class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V10M12 20V4M18 20v-7"/></svg></div><h3>Informasi Pembangunan</h3><p>Pantau program dan kegiatan pembangunan di desa, langsung di halaman ini.</p></article>
-    <article class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Cek Status Pengajuan</h3><p>Lihat sampai mana permohonan Anda diproses setelah akun aktif.</p></article>
-   </div>
-   <div class="ctas" style="margin-top:32px">
-    <button class="btn pri" data-open="dlgForm" data-jenis="Ajukan Layanan">Ajukan Layanan</button>
-    <button class="btn pri" data-open="dlgForm" data-jenis="Laporkan Pengaduan">Laporkan Pengaduan</button>
+    <button class="card svc" data-open="dlgForm" data-jenis="Ajukan Layanan"><span class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 13h7M9 17h5"/></svg></span><h3>Surat Online</h3><span class="ch"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span><p>Ajukan surat keterangan domisili, usaha, tidak mampu, dan lainnya secara daring.</p></button>
+    <a class="card svc" href="#login"><span class="ico"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg></span><h3>Lacak Pengajuan</h3><span class="ch"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span><p>Pantau status pengajuan Anda setelah masuk ke akun.</p></a>
+    <button class="card svc" data-open="dlgForm" data-jenis="Laporkan Pengaduan"><span class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M3 11v3l12 5V6z"/><path d="M18 9v6M6 15l1 5h3"/></svg></span><h3>Pengaduan Warga</h3><span class="ch"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span><p>Sampaikan keluhan, saran, atau laporan tentang pelayanan dan fasilitas desa.</p></button>
+    <button class="card svc" data-open="dlgForm" data-jenis="Pengantar Kependudukan"><span class="ico"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M14 10h4M14 14h4"/></svg></span><h3>Pengantar Kependudukan</h3><span class="ch"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span><p>Pengantar untuk KTP, Kartu Keluarga, akta, dan perubahan data penduduk.</p></button>
+    <button class="card svc" data-open="dlgForm" data-jenis="Pengantar Perizinan"><span class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M10 21v-5h4v5"/></svg></span><h3>Pengantar Perizinan</h3><span class="ch"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span><p>Pengantar izin usaha, acara, dan keperluan ke kecamatan atau instansi lain.</p></button>
+    <a class="card svc" href="#program"><span class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h16M6 20V10M12 20V4M18 20v-7"/></svg></span><h3>Informasi Pembangunan</h3><span class="ch"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span><p>Lihat program tahunan desa dan seberapa jauh pelaksanaannya.</p></a>
    </div>
   </div>
  </section>
@@ -241,17 +276,43 @@ dialog h2{font-size:26px;margin-bottom:4px}
  <section class="s alt" id="bantuan">
   <div class="wrap">
    <div class="ctl">
-    <div>
-     <h2 class="t">Penerima bantuan</h2>
-     <p class="sub" id="bantuanSum"></p>
-    </div>
+    <div><h2 class="t" style="margin-bottom:12px">Penerima bantuan</h2></div>
     <div class="arrows">
-     <button type="button" id="prev" aria-label="Sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-     <button type="button" id="next" aria-label="Berikutnya"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+     <button type="button" id="prev" aria-label="Sebelumnya"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+     <button type="button" id="next" aria-label="Berikutnya"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
    </div>
+   <p class="sub" id="bantuanSum" style="margin-top:-8px"></p>
    <div class="sample" data-sample hidden>Data pada bagian ini masih contoh. Ganti dengan data resmi Desa Plawangan.</div>
    <div class="slides" id="slides" tabindex="0" aria-label="Daftar penerima bantuan, geser ke samping"></div>
+  </div>
+ </section>
+
+ <section class="s" id="dasbor">
+  <div class="wrap">
+   <h2 class="t">Dasbor Petugas</h2>
+   <p class="sub">Pratinjau tampilan yang akan dipakai perangkat desa untuk mengelola pengajuan dan pengaduan setelah sistem akun aktif.</p>
+   <div class="dash">
+    <aside class="side" aria-label="Menu dasbor">
+     <div class="lg"><svg><use href="#logo"/></svg><span><b>SMART VILLAGE</b><small>Desa Plawangan</small></span></div>
+     <a class="on" href="#dasbor"><svg class="i" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg>Dasbor</a>
+     <a href="#dasbor"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 13h7M9 17h5"/></svg>Pengajuan Surat</a>
+     <a href="#dasbor"><svg class="i" viewBox="0 0 24 24"><path d="M3 11v3l12 5V6z"/><path d="M18 9v6"/></svg>Pengaduan</a>
+     <a href="#dasbor"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Pengaturan</a>
+    </aside>
+    <div class="dm">
+     <div class="dh"><h3>Dasbor Petugas</h3><span class="pill">Data simulasi</span></div>
+     <div class="stats">
+      <div class="stat"><div><span class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 13h7"/></svg></span>Pengajuan Baru</div><b>12</b></div>
+      <div class="stat y"><div><span class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-14 5M4 12a8 8 0 0 1 14-5"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></span>Sedang Diproses</div><b>8</b></div>
+      <div class="stat"><div><span class="ico"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span>Selesai</div><b>24</b></div>
+     </div>
+     <div class="panel"><h4>Tren Layanan</h4><svg class="ch" id="chart" viewBox="0 0 600 230" role="img" aria-label="Grafik jumlah layanan per hari, Senin sampai Minggu"></svg></div>
+     <div class="panel"><h4>Pengajuan Terbaru</h4>
+      <div style="overflow-x:auto"><table><thead><tr><th>Jenis Layanan</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+     </div>
+    </div>
+   </div>
   </div>
  </section>
 </main>
@@ -271,7 +332,7 @@ dialog h2{font-size:26px;margin-bottom:4px}
   <label for="f2">NIK</label><input id="f2" name="NIK" required inputmode="numeric" pattern="[0-9]{16}" maxlength="16" title="NIK terdiri dari 16 angka">
   <label for="f3">Isi pengajuan atau pengaduan</label><textarea id="f3" name="Isi" required></textarea>
   <div class="msg" id="formMsg" role="status" hidden></div>
-  <div class="row"><button class="btn sec sm" type="button" id="closeForm">Tutup</button><button class="btn pri sm" type="submit">Kirim</button></div>
+  <div class="row"><button class="btn out sm" type="button" id="closeForm">Tutup</button><button class="btn pri sm" type="submit">Kirim</button></div>
  </form>
 </dialog>
 
@@ -294,10 +355,17 @@ var BANTUAN = [  /* nik4 = 4 angka terakhir NIK; s = true jika sudah diambil */
   {n:"Warga Penerima 5", nik4:"4429", j:"Bantuan Sosial Lansia", s:true},
   {n:"Warga Penerima 6", nik4:"9053", j:"Bantuan Sosial Lansia", s:false}
 ];
+var TREN = [5,8,12,11,17,14,16];   /* jumlah layanan Senin sampai Minggu (simulasi) */
+var PENGAJUAN = [                  /* b = baru, p = sedang diproses, s = selesai (simulasi) */
+  {n:"Surat Keterangan Domisili", s:"b"},
+  {n:"Surat Keterangan Usaha", s:"p"},
+  {n:"Surat Keterangan Tidak Mampu", s:"p"},
+  {n:"Surat Pengantar SKCK", s:"s"},
+  {n:"Surat Keterangan Kelahiran", s:"s"}
+];
 /* ================================================================= */
 
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-
 if(SAMPLE_DATA)document.querySelectorAll("[data-sample]").forEach(function(e){e.hidden=false;});
 
 var sum=0;
@@ -312,11 +380,26 @@ document.getElementById("bantuanSum").textContent=taken+" dari "+BANTUAN.length+
 document.getElementById("slides").innerHTML=BANTUAN.map(function(x){
   return '<article class="rc"><h3>'+esc(x.n)+'</h3><p class="nik">NIK ************'+esc(x.nik4)+'</p><p class="j">'+esc(x.j)+'</p><span class="st '+(x.s?'ok':'no')+'">'+(x.s?'Sudah diambil':'Belum diambil')+'</span></article>';
 }).join("");
-var sl=document.getElementById("slides");
-var calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+var sl=document.getElementById("slides"),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 function go(d){sl.scrollBy({left:d*sl.clientWidth*0.8,behavior:calm?"auto":"smooth"});}
 document.getElementById("prev").onclick=function(){go(-1);};
 document.getElementById("next").onclick=function(){go(1);};
+
+/* grafik dan tabel dasbor */
+(function(){
+  var W=600,H=230,l=38,r=14,t=12,b=30,days=["Sen","Sel","Rab","Kam","Jum","Sab","Min"],o="";
+  function X(i){return l+i*(W-l-r)/(TREN.length-1);}
+  function Y(v){return H-b-(v/25)*(H-t-b);}
+  for(var g=0;g<=25;g+=5)o+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+Y(g)+'" y2="'+Y(g)+'" stroke="#E2E8F0"/><text x="'+(l-8)+'" y="'+(Y(g)+4)+'" font-size="12" text-anchor="end" fill="#475569">'+g+'</text>';
+  var pts=TREN.map(function(v,i){return X(i)+","+Y(v);}).join(" ");
+  o+='<polygon points="'+X(0)+","+Y(0)+" "+pts+" "+X(TREN.length-1)+","+Y(0)+'" fill="#10B981" opacity=".22"/><polyline points="'+pts+'" fill="none" stroke="#059669" stroke-width="2.5"/>';
+  TREN.forEach(function(v,i){o+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="4" fill="#fff" stroke="#059669" stroke-width="2"/><text x="'+X(i)+'" y="'+(H-8)+'" font-size="12" text-anchor="middle" fill="#475569">'+days[i]+'</text>';});
+  document.getElementById("chart").innerHTML=o;
+  var lb={b:"Baru",p:"Sedang Diproses",s:"Selesai"};
+  document.getElementById("rows").innerHTML=PENGAJUAN.map(function(x){
+    return '<tr><td><svg class="i" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 13h7"/></svg>'+esc(x.n)+'</td><td><span class="sb '+x.s+'">'+lb[x.s]+'</span></td></tr>';
+  }).join("");
+})();
 
 /* login: situs ini statis, jadi belum ada pengecekan akun ke server */
 document.getElementById("login").addEventListener("submit",function(e){
